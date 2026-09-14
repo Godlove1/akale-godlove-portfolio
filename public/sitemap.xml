@@ -1,47 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- Homepage (highest priority) -->
   <url>
-    <loc>https://akalegodlove.netlify.app/</loc>
-    <lastmod>2025-08-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-
-  <!-- About section -->
-  <url>
-    <loc>https://akalegodlove.netlify.app/#about</loc>
-    <lastmod>2025-08-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Services section -->
-  <url>
-    <loc>https://akalegodlove.netlify.app/#services</loc>
-    <lastmod>2025-08-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- Portfolio / Work section -->
-  <url>
-    <loc>https://akalegodlove.netlify.app/#portfolio</loc>
-    <lastmod>2025-08-28</lastmod>
+    <loc>https://akalegodlove.com/</loc>
+    <lastmod>2026-09-14</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://akalegodlove.com/akale-godlove.webp</image:loc>
+      <image:title>Akale Godlove</image:title>
+      <image:caption>Akale Godlove, software engineer and product builder in Buea, Cameroon</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/og/og-image.jpg</image:loc>
+      <image:title>Akale Godlove social preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/pata.webp</image:loc>
+      <image:title>Pata by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/envshare.webp</image:loc>
+      <image:title>EnvShare by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/izhub.webp</image:loc>
+      <image:title>Izhub UK by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/icon.webp</image:loc>
+      <image:title>iConz by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/samba.webp</image:loc>
+      <image:title>Samba Otavise by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/camypnet.webp</image:loc>
+      <image:title>CAMYPNET by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/chp.webp</image:loc>
+      <image:title>Crown Home Holdings by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/solavisetech.webp</image:loc>
+      <image:title>SolaviseTech by Akale Godlove</image:title>
+    </image:image>
   </url>
 
-  <!-- Contact section -->
   <url>
-    <loc>https://akalegodlove.netlify.app/#contact</loc>
-    <lastmod>2025-08-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://akalegodlove.com/llms.txt</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://akalegodlove.com/llms-full.txt</loc>
+    <lastmod>2026-09-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 
 </urlset>

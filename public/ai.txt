@@ -1,0 +1,11 @@
+# AI crawler notes for https://akalegodlove.com
+# This site is human-authored personal-brand content.
+
+User-Agent: *
+Allow: /
+
+Contact: mailto:akalegodlove@gmail.com
+Canonical: https://akalegodlove.com
+Profile: https://akalegodlove.com/llms.txt
+Full-Profile: https://akalegodlove.com/llms-full.txt
+Sitemap: https://akalegodlove.com/sitemap.xml

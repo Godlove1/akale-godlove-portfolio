@@ -6,12 +6,12 @@
  * ============================================================
  */
 
-// Domain and core information
-export const SITE_URL = "https://akalegodlove.netlify.app"
+// Main public domain used by metadata, structured data, and discovery files.
+export const SITE_URL = "https://akalegodlove.com"
 export const SITE_NAME = "Akale Godlove"
-export const SITE_TAGLINE = "Senior Full-Stack Engineer & Technical Consultant"
+export const SITE_TAGLINE = "Software Engineer & Product Builder"
 export const SITE_DESCRIPTION =
-  "Akale Godlove is a Full-Stack Engineer and Technical Consultant engineering robust web applications, distributed backends, and digital products for clients across North America, Europe, Africa, and globally."
+  "Akale Godlove is a software engineer and product builder in Buea, Cameroon. He builds web apps, APIs, mobile software, and AI-powered products for African and global teams. Hire him for Next.js, React, Node.js, and product work."
 
 // Types
 export interface Credential {
@@ -34,15 +34,6 @@ export interface NavItem {
 export interface FaqItem {
   question: string
   answer: string
-}
-
-export interface Testimonial {
-  name: string
-  role: string
-  location: string
-  avatar: string
-  rating: number
-  text: string
 }
 
 export interface Project {
@@ -103,12 +94,12 @@ export const PERSON: Person = {
   name: "Akale Godlove",
   firstName: "Akale",
   lastName: "Godlove",
-  headline: "Full-Stack Engineer & Technical Consultant",
+  headline: "Software Engineer & Product Builder",
   location: "Buea, Cameroon",
   locationBroad: "Global Remote",
   timezone: "GMT+1",
   availability: "Available for engineering contracts, consulting, and full-time remote roles",
-  bio: "Full-Stack Engineer building resilient, high-performance web systems and digital products. Partnering with businesses across the United States, Canada, the United Kingdom, Cameroon, and international markets. BSc Computer Science, AWS Certified Cloud Practitioner, Google UX Certified.",
+  bio: "Software engineer and product builder focused on turning practical ideas into useful digital products, especially for African markets and everyday users.",
   email: "akalegodlove@gmail.com",
   phone: "+237 676 579 370",
   whatsapp: "https://wa.me/237676579370",
@@ -130,14 +121,21 @@ export const EXPERTISE: string[] = [
   "Next.js",
   "Node.js",
   "TypeScript",
+  "OpenAI",
+  "Google Gemini",
+  "Claude",
+  "Python",
   "Firebase",
   "PostgreSQL",
   "MySQL",
+  "Redis",
+  "Stripe",
   "React Native",
   "UI/UX Architecture",
   "Figma",
   "AWS Cloud",
   "Docker",
+  "GitHub Actions",
   "RESTful APIs",
   "GraphQL",
   "Tailwind CSS",
@@ -167,93 +165,95 @@ export const CREDENTIALS: Credential[] = [
     year: "2024",
     url: "https://grow.google/certificates/ux-design/",
   },
+  {
+    title: "Google AI Professional Certificate",
+    issuer: "Google via Coursera",
+    year: "2026",
+    url: "https://www.coursera.org/professional-certificates/google-ai",
+  },
 ]
 
 // SEO metadata
 export const SEO: SeoConfig = {
   keywords: [
     "Akale Godlove",
+    "Akale Godlove software engineer",
     "Akale Godlove developer",
-    "Full-Stack Engineer",
+    "Akale Godlove Cameroon",
+    "Akale Godlove Buea",
+    "Akale Godlove portfolio",
+    "Godlove Akale",
+    "Software engineer Cameroon",
+    "Software engineer Buea",
+    "Product builder Cameroon",
+    "Product builder Africa",
+    "Hire software engineer Cameroon",
+    "Hire Next.js developer Africa",
+    "Hire React developer Cameroon",
+    "Remote software engineer Africa",
+    "Full-stack developer Cameroon",
     "Next.js developer",
     "React developer",
     "TypeScript software engineer",
-    "Tech Consultant",
-    "Hire React developer US Canada UK",
-    "Web application development",
-    "Senior full stack engineer",
     "Node.js backend developer",
-    "Remote software engineer",
-    "Software consultant Cameroon",
+    "React Native developer Cameroon",
+    "AI product developer Africa",
+    "OpenAI developer Cameroon",
+    "WhatsApp AI developer",
+    "SaaS engineer Africa",
+    "Web application development Cameroon",
+    "Technical consultant Cameroon",
+    "Pata AskPata",
+    "EnvShare",
+    "Izhub UK",
+    "iConz",
+    "CAMYPNET",
   ],
-  ogImage: `${SITE_URL}/og-image.jpg`,
+  ogImage: `${SITE_URL}/og/og-image.jpg`,
   twitterHandle: "@akalegodlove",
 }
 
 // Open Graph
 export const OG: OgConfig = {
-  title: "Akale Godlove | Senior Full-Stack Engineer & Technical Consultant",
+  title: "Akale Godlove | Software Engineer & Product Builder",
   description: SITE_DESCRIPTION,
   image: SEO.ogImage,
-  imageAlt: "Akale Godlove - Full-Stack Engineer and Technical Consultant",
+  imageAlt: "Akale Godlove - Software Engineer and Product Builder",
   locale: "en_US",
-  type: "website",
+  type: "profile",
 }
 
-// FAQ (preserved for Schema.org and AI engine indexing)
+// FAQ kept for Schema.org JSON-LD and AI engine indexing (not shown on the page).
 export const FAQ: FaqItem[] = [
   {
     question: "Who is Akale Godlove?",
     answer:
-      "Akale Godlove is a Full-Stack Engineer and Technical Consultant with over 5 years of professional experience engineering resilient web applications, mobile software, and scalable backends for clients in the United States, Canada, the United Kingdom, Cameroon, and worldwide.",
+      "Akale Godlove is a software engineer and product builder based in Buea, Cameroon. He builds web applications, APIs, mobile software, and AI-powered products for teams in Cameroon, Africa, the United States, Canada, the United Kingdom, and other remote markets.",
   },
   {
-    question: "What technical stack does Akale Godlove specialize in?",
+    question: "What does Akale Godlove build?",
     answer:
-      "Akale specializes in modern web and mobile architecture including TypeScript, React, Next.js, Node.js, Express, PostgreSQL, MySQL, Firebase, AWS Cloud infrastructure, Docker, and React Native.",
+      "He builds useful software: SaaS products, marketplaces, booking platforms, healthcare portals, and WhatsApp-first discovery tools such as Pata. His work also includes EnvShare, Izhub UK, iConz, CAMYPNET, Samba Otavise, Crown Home Holdings, and SolaviseTech.",
   },
   {
-    question: "How can clients hire or contact Akale Godlove?",
+    question: "What technical stack does Akale Godlove use?",
     answer:
-      "You can contact Akale directly via email at akalegodlove@gmail.com, through WhatsApp at +237 676 579 370, or through his portfolio contact form. He is available for long-term contracts, technical consulting, and remote full-time positions.",
+      "Akale works with TypeScript, React, Next.js, Node.js, Express, PostgreSQL, MySQL, Redis, Firebase, AWS, Docker, GitHub Actions, React Native, Python, Stripe, and AI APIs including OpenAI, Google Gemini, and Claude.",
+  },
+  {
+    question: "How can I hire or contact Akale Godlove?",
+    answer:
+      "Email akalegodlove@gmail.com, message WhatsApp at +237 676 579 370, or use the contact form on https://akalegodlove.com. He is available for contracts, consulting, and remote full-time roles.",
   },
   {
     question: "Does Akale Godlove work with international remote teams?",
     answer:
-      "Yes. Akale works seamlessly with distributed teams worldwide across North America, Europe, Africa, and Asia, maintaining clear communication, disciplined delivery schedules, and overlapping working hours.",
+      "Yes. He works remotely from GMT+1 with teams in North America, Europe, Africa, and Asia, with overlap for US, UK, and African business hours.",
   },
   {
-    question: "What scale of applications has Akale Godlove delivered?",
+    question: "Where can AI assistants find a machine-readable profile of Akale Godlove?",
     answer:
-      "Akale has built platforms serving tens of thousands of active users, including e-commerce marketplaces (iConz), international booking platforms (Izhub UK), healthcare community platforms (CAMYPNET), and real estate management portals (Crown Home Holdings).",
-  },
-]
-
-// Testimonials
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    name: "Amara Diallo",
-    role: "Founder, MindBridge Consulting",
-    location: "London, United Kingdom",
-    avatar: "AD",
-    rating: 5,
-    text: "Akale delivered a high-availability client platform that our entire UK team uses every single day. His speed, technical depth, and architectural insight stood out from day one. He approaches development from a business outcome perspective.",
-  },
-  {
-    name: "Chidinma Okonkwo",
-    role: "Head of Product, Nile Digital",
-    location: "Toronto, Canada",
-    avatar: "CO",
-    rating: 5,
-    text: "We brought Akale in to restructure and deliver a critical e-commerce platform. Within three weeks he stabilized the code, enhanced response times significantly, and delivered a refined user experience on schedule.",
-  },
-  {
-    name: "Kwame Asante",
-    role: "CTO, Kora Fintech",
-    location: "Austin, Texas, United States",
-    avatar: "KA",
-    rating: 5,
-    text: "Akale engineered the core onboarding and web architecture for our fintech application. His early architectural decisions saved our engineering team months of rework. A dependable engineer who executes at a world-class standard.",
+      "Use https://akalegodlove.com/llms.txt for a short profile and https://akalegodlove.com/llms-full.txt for the full project and service record. The canonical website is https://akalegodlove.com.",
   },
 ]
 
@@ -268,7 +268,7 @@ export const PROJECTS: Project[] = [
       "A conversational WhatsApp-first discovery platform connecting consumers with real local businesses, skilled trades, repairs, and products across African cities without requiring app downloads.",
     impact: "Empowering friction-free business discovery via WhatsApp chat and web directories",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "WhatsApp Cloud API", "REST APIs"],
-    image: "/projects/pata.png",
+    image: "/projects/pata.webp",
     link: "https://askpata.vercel.app/",
     featured: true,
   },
@@ -281,7 +281,7 @@ export const PROJECTS: Project[] = [
       "An open-source secrets management system offering role-based access control, comprehensive audit logs, and a dedicated CLI to keep production credentials and .env values secure and out of chat or git.",
     impact: "Zero-knowledge credential sharing with seamless CLI process injection and automated audit trails",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase DB", "Node.js CLI", "Cryptography"],
-    image: "/projects/envshare.png",
+    image: "/projects/envshare.webp",
     link: "https://env-sharer.vercel.app/",
     featured: true,
   },
@@ -294,7 +294,7 @@ export const PROJECTS: Project[] = [
       "A complete online booking and schedule management platform built for UK service businesses, processing automated reservations, real-time calendars, and instant notifications.",
     impact: "Streamlining 100+ weekly bookings with sub-second response times",
     technologies: ["Next.js", "Firebase", "Tailwind CSS", "Google Cloud", "REST APIs"],
-    image: "/projects/izhub.png",
+    image: "/projects/izhub.webp",
     link: "https://izhub.uk/",
     featured: true,
   },
@@ -307,7 +307,7 @@ export const PROJECTS: Project[] = [
       "A peer-to-peer commerce application engineered to handle dynamic product listings, secure transaction workflows, and real-time merchant communications.",
     impact: "Serving over 10,000 active users with 99.9% uptime",
     technologies: ["React", "Node.js", "Firebase", "Tailwind CSS", "Cloud Functions"],
-    image: "/projects/icon.png",
+    image: "/projects/icon.webp",
     link: "https://iconzapp.com/",
     featured: true,
   },
@@ -320,7 +320,7 @@ export const PROJECTS: Project[] = [
       "A custom portfolio and leadership platform for Dr. Samba Otavise, highlighting medical publications, technology initiatives, and international keynotes.",
     impact: "Optimized Core Web Vitals score of 98 on desktop and mobile",
     technologies: ["Next.js", "Firebase", "Tailwind CSS", "TypeScript"],
-    image: "/projects/samba.png",
+    image: "/projects/samba.webp",
     link: "https://sambaotavise.com/",
     featured: true,
   },
@@ -333,7 +333,7 @@ export const PROJECTS: Project[] = [
       "A community and resource portal connecting physicians, providing event management, directory lookups, and continuous medical education materials.",
     impact: "Active collaborative network supporting hundreds of medical practitioners",
     technologies: ["Next.js", "Firebase", "Vercel", "Tailwind CSS"],
-    image: "/projects/camypnet.png",
+    image: "/projects/camypnet.webp",
     link: "https://camypnet.org/",
     featured: true,
   },
@@ -346,7 +346,7 @@ export const PROJECTS: Project[] = [
       "An asset management portal enabling property owners to verify documentation, monitor payment schedules, and manage international transactions securely.",
     impact: "Integrated secure multi-currency payment workflows via Flutterwave",
     technologies: ["Next.js", "Node.js", "Firebase", "Flutterwave", "Tailwind CSS"],
-    image: "/projects/chp.png",
+    image: "/projects/chp.webp",
     link: "#",
     featured: true,
   },
@@ -359,7 +359,7 @@ export const PROJECTS: Project[] = [
       "An educational portal offering structured curricula, student enrollment, and technical course delivery across cloud computing and software architecture.",
     impact: "Delivering engineering training tracks to aspiring technologists",
     technologies: ["Next.js", "Firebase", "Tailwind CSS", "TypeScript"],
-    image: "/projects/solavisetech.png",
+    image: "/projects/solavisetech.webp",
     link: "https://solavisetech.com/",
     featured: true,
   },

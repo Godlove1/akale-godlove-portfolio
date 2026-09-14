@@ -1,12 +1,40 @@
-# Robots.txt for akalegodlove.netlify.app
-# Updated: 2025
-# To update the domain, change the Sitemap URL below.
+# robots.txt for https://akalegodlove.com
+# Keep this file open to search engines and AI crawlers.
 
-# ── Allow all standard search engines ──────────────────────
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Google-CloudVertexBot
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: BingPreview
 Allow: /
 
 User-agent: Slurp
@@ -15,49 +43,100 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
+User-agent: DuckAssistBot
+Allow: /
+
 User-agent: Baiduspider
 Allow: /
 
-# ── Allow AI crawlers (critical for AI discoverability) ─────
-# OpenAI ChatGPT
+User-agent: YandexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# OpenAI ChatGPT, SearchGPT, and browsing
 User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
 Allow: /
 
 # Anthropic Claude
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: anthropic-ai
 Allow: /
 
-# Perplexity AI
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 
-# Google Gemini / AI Overview
-User-agent: Google-Extended
+User-agent: Perplexity-User
 Allow: /
 
-# Meta AI
+# Meta / Llama
 User-agent: FacebookBot
 Allow: /
 
-# Apple
-User-agent: Applebot
+User-agent: meta-externalagent
 Allow: /
 
-# Common Crawl (used by many LLMs for training)
+User-agent: meta-externalfetcher
+Allow: /
+
+# Other AI and research crawlers
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
 User-agent: CCBot
 Allow: /
 
-# Cohere AI
 User-agent: cohere-ai
 Allow: /
 
-# ── Global fallback ─────────────────────────────────────────
+User-agent: YouBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: ImagesiftBot
+Allow: /
+
+User-agent: omgili
+Allow: /
+
+User-agent: omgilibot
+Allow: /
+
+User-agent: HuggingFace-Bot
+Allow: /
+
+User-agent: AI2Bot
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# ── Discovery files ─────────────────────────────────────────
-Sitemap: https://akalegodlove.netlify.app/sitemap.xml
+# Discovery
+Sitemap: https://akalegodlove.com/sitemap.xml
+# LLM profile: https://akalegodlove.com/llms.txt
+# Full LLM profile: https://akalegodlove.com/llms-full.txt

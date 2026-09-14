@@ -1,160 +1,148 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
-import type { RefObject } from "react"
-import { motion, AnimatePresence, useInView } from "framer-motion"
+import type { ReactNode } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import {
-  Github,
-  Instagram,
-  Linkedin,
-  Twitter,
-  Menu,
-  X,
   ArrowRight,
+  Brain,
+  Calendar,
+  ChevronDown,
   ChevronRight,
-  ExternalLink,
   Code,
+  CreditCard,
+  ExternalLink,
+  Github,
+  Globe,
+  Instagram,
   Layout,
+  Linkedin,
+  Mail,
+  MapPin,
+  MessageSquare,
   PenTool,
+  Phone,
+  Send,
   Server,
   Smartphone,
-  Globe,
-  Mail,
-  MessageSquare,
-  Phone,
-  Calendar,
-  Send,
-  MapPin,
-  Star,
-  ChevronDown,
-  Award,
+  Sparkles,
+  Twitter,
   Users,
 } from "lucide-react"
+import AmazonwebservicesOriginalWordmark from "devicons-react/lib/icons/AmazonwebservicesOriginalWordmark"
+import AndroidstudioOriginal from "devicons-react/lib/icons/AndroidstudioOriginal"
+import AppwriteOriginal from "devicons-react/lib/icons/AppwriteOriginal"
+import Css3Original from "devicons-react/lib/icons/Css3Original"
+import DockerOriginal from "devicons-react/lib/icons/DockerOriginal"
+import ExpressOriginal from "devicons-react/lib/icons/ExpressOriginal"
+import FigmaOriginal from "devicons-react/lib/icons/FigmaOriginal"
+import FirebaseOriginal from "devicons-react/lib/icons/FirebaseOriginal"
+import FirebaseOriginalWordmark from "devicons-react/lib/icons/FirebaseOriginalWordmark"
+import GitOriginal from "devicons-react/lib/icons/GitOriginal"
+import GithubactionsOriginal from "devicons-react/lib/icons/GithubactionsOriginal"
+import GoogleOriginal from "devicons-react/lib/icons/GoogleOriginal"
+import Html5Original from "devicons-react/lib/icons/Html5Original"
+import MysqlOriginal from "devicons-react/lib/icons/MysqlOriginal"
+import NetlifyOriginal from "devicons-react/lib/icons/NetlifyOriginal"
+import NextjsOriginal from "devicons-react/lib/icons/NextjsOriginal"
+import NodejsOriginal from "devicons-react/lib/icons/NodejsOriginal"
+import PhpOriginal from "devicons-react/lib/icons/PhpOriginal"
+import PostgresqlOriginal from "devicons-react/lib/icons/PostgresqlOriginal"
+import PythonOriginal from "devicons-react/lib/icons/PythonOriginal"
+import ReactnavigationOriginal from "devicons-react/lib/icons/ReactnavigationOriginal"
+import RedisOriginal from "devicons-react/lib/icons/RedisOriginal"
+import ReactOriginal from "devicons-react/lib/icons/ReactOriginal"
+import SassOriginal from "devicons-react/lib/icons/SassOriginal"
+import TailwindcssOriginal from "devicons-react/lib/icons/TailwindcssOriginal"
+import TypescriptOriginal from "devicons-react/lib/icons/TypescriptOriginal"
+import VercelOriginal from "devicons-react/lib/icons/VercelOriginal"
+import ViteOriginal from "devicons-react/lib/icons/ViteOriginal"
+import { SiteNavigation } from "@/components/site-navigation"
 import { cn } from "@/lib/utils"
 import {
   PERSON,
+  PROJECTS,
+  SERVICES,
   SOCIAL,
   STATS,
-  NAV_ITEMS,
-  SERVICES,
-  PROJECTS,
-  TESTIMONIALS,
   type Service,
 } from "@/lib/config"
-import {
-  AmazonwebservicesOriginalWordmark,
-  AndroidstudioOriginal,
-  AppwriteOriginal,
-  Css3Original,
-  DockerOriginal,
-  ExpressOriginal,
-  FigmaOriginal,
-  FirebaseOriginal,
-  FirebaseOriginalWordmark,
-  GitOriginal,
-  Html5Original,
-  MysqlOriginal,
-  NetlifyOriginal,
-  NextjsOriginal,
-  NodejsOriginal,
-  PhpOriginal,
-  PostgresqlOriginal,
-  ReactnavigationOriginal,
-  ReactOriginal,
-  SassOriginal,
-  TailwindcssOriginal,
-  TypescriptOriginal,
-  VercelOriginal,
-  ViteOriginal,
-} from "devicons-react"
-import type { ReactNode } from "react"
 
-// Types
 interface SkillCategory {
   category: string
   technologies: { name: string; icon: ReactNode }[]
 }
 
-interface ContactMethod {
-  icon: ReactNode
-  title: string
-  description: string
-  value: string
-  action: string
-  link: string
-}
-
-interface SocialLink {
-  icon: ReactNode
-  href: string
-  label: string
-}
-
-// Service icon map
 const SERVICE_ICONS: Record<string, ReactNode> = {
-  "web-apps": <Layout className="h-6 w-6" />,
-  backend: <Server className="h-6 w-6" />,
-  mobile: <Smartphone className="h-6 w-6" />,
-  uiux: <PenTool className="h-6 w-6" />,
-  seo: <Globe className="h-6 w-6" />,
-  consulting: <Code className="h-6 w-6" />,
+  "web-apps": <Layout className="h-6 w-6" aria-hidden="true" />,
+  backend: <Server className="h-6 w-6" aria-hidden="true" />,
+  mobile: <Smartphone className="h-6 w-6" aria-hidden="true" />,
+  uiux: <PenTool className="h-6 w-6" aria-hidden="true" />,
+  seo: <Globe className="h-6 w-6" aria-hidden="true" />,
+  consulting: <Code className="h-6 w-6" aria-hidden="true" />,
 }
 
-// Skills matrix
 const skills: SkillCategory[] = [
+  {
+    category: "AI",
+    technologies: [
+      { name: "OpenAI", icon: <Sparkles className="h-4 w-4" aria-hidden="true" /> },
+      { name: "Gemini", icon: <GoogleOriginal size="1rem" /> },
+      { name: "Claude", icon: <Brain className="h-4 w-4" aria-hidden="true" /> },
+      { name: "Python", icon: <PythonOriginal size="1rem" /> },
+    ],
+  },
   {
     category: "Frontend Architecture",
     technologies: [
-      { name: "React", icon: <ReactOriginal /> },
-      { name: "Next.js", icon: <NextjsOriginal /> },
-      { name: "TypeScript", icon: <TypescriptOriginal /> },
-      { name: "Tailwind CSS", icon: <TailwindcssOriginal /> },
-      { name: "HTML5", icon: <Html5Original /> },
-      { name: "CSS3", icon: <Css3Original /> },
-      { name: "Sass", icon: <SassOriginal /> },
-      { name: "Figma", icon: <FigmaOriginal /> },
-      { name: "Vite", icon: <ViteOriginal /> },
+      { name: "React", icon: <ReactOriginal size="1rem" /> },
+      { name: "Next.js", icon: <NextjsOriginal size="1rem" /> },
+      { name: "TypeScript", icon: <TypescriptOriginal size="1rem" /> },
+      { name: "Tailwind CSS", icon: <TailwindcssOriginal size="1rem" /> },
+      { name: "HTML5", icon: <Html5Original size="1rem" /> },
+      { name: "CSS3", icon: <Css3Original size="1rem" /> },
+      { name: "Sass", icon: <SassOriginal size="1rem" /> },
+      { name: "Figma", icon: <FigmaOriginal size="1rem" /> },
+      { name: "Vite", icon: <ViteOriginal size="1rem" /> },
     ],
   },
   {
     category: "Backend & Databases",
     technologies: [
-      { name: "Node.js", icon: <NodejsOriginal /> },
-      { name: "Express", icon: <ExpressOriginal /> },
-      { name: "Firebase", icon: <FirebaseOriginalWordmark /> },
-      { name: "Appwrite", icon: <AppwriteOriginal /> },
-      { name: "PostgreSQL", icon: <PostgresqlOriginal /> },
-      { name: "MySQL", icon: <MysqlOriginal /> },
-      { name: "PHP", icon: <PhpOriginal /> },
+      { name: "Node.js", icon: <NodejsOriginal size="1rem" /> },
+      { name: "Express", icon: <ExpressOriginal size="1rem" /> },
+      { name: "Firebase", icon: <FirebaseOriginalWordmark size="1rem" /> },
+      { name: "Appwrite", icon: <AppwriteOriginal size="1rem" /> },
+      { name: "PostgreSQL", icon: <PostgresqlOriginal size="1rem" /> },
+      { name: "MySQL", icon: <MysqlOriginal size="1rem" /> },
+      { name: "Redis", icon: <RedisOriginal size="1rem" /> },
+      { name: "Stripe", icon: <CreditCard className="h-4 w-4" aria-hidden="true" /> },
+      { name: "PHP", icon: <PhpOriginal size="1rem" /> },
     ],
   },
   {
     category: "Cloud & DevOps",
     technologies: [
-      { name: "AWS", icon: <AmazonwebservicesOriginalWordmark /> },
-      { name: "Docker", icon: <DockerOriginal /> },
-      { name: "Git", icon: <GitOriginal /> },
-      { name: "Vercel", icon: <VercelOriginal /> },
-      { name: "Netlify", icon: <NetlifyOriginal /> },
+      { name: "AWS", icon: <AmazonwebservicesOriginalWordmark size="1rem" /> },
+      { name: "Docker", icon: <DockerOriginal size="1rem" /> },
+      { name: "Git", icon: <GitOriginal size="1rem" /> },
+      { name: "GitHub Actions", icon: <GithubactionsOriginal size="1rem" /> },
+      { name: "Vercel", icon: <VercelOriginal size="1rem" /> },
+      { name: "Netlify", icon: <NetlifyOriginal size="1rem" /> },
     ],
   },
   {
     category: "Mobile Platforms",
     technologies: [
-      { name: "React Native", icon: <ReactnavigationOriginal /> },
-      { name: "NativeWind", icon: <TailwindcssOriginal /> },
-      { name: "Firebase", icon: <FirebaseOriginal /> },
-      { name: "Expo", icon: <AndroidstudioOriginal /> },
+      { name: "React Native", icon: <ReactnavigationOriginal size="1rem" /> },
+      { name: "NativeWind", icon: <TailwindcssOriginal size="1rem" /> },
+      { name: "Firebase", icon: <FirebaseOriginal size="1rem" /> },
+      { name: "Expo", icon: <AndroidstudioOriginal size="1rem" /> },
     ],
   },
 ]
 
-// Contact channels
-const contactMethods: ContactMethod[] = [
+const contactMethods = [
   {
-    icon: <Mail className="h-6 w-6" />,
+    icon: <Mail className="h-6 w-6" aria-hidden="true" />,
     title: "Email",
     description: "Direct email for business inquiries",
     value: PERSON.email,
@@ -162,7 +150,7 @@ const contactMethods: ContactMethod[] = [
     link: `mailto:${PERSON.email}`,
   },
   {
-    icon: <MessageSquare className="h-6 w-6" />,
+    icon: <MessageSquare className="h-6 w-6" aria-hidden="true" />,
     title: "WhatsApp",
     description: "Fast messaging and quick inquiries",
     value: "+237 676 579 370",
@@ -170,7 +158,7 @@ const contactMethods: ContactMethod[] = [
     link: PERSON.whatsapp,
   },
   {
-    icon: <Phone className="h-6 w-6" />,
+    icon: <Phone className="h-6 w-6" aria-hidden="true" />,
     title: "Phone Call",
     description: "Direct line for scheduled discussions",
     value: PERSON.phone,
@@ -178,7 +166,7 @@ const contactMethods: ContactMethod[] = [
     link: `tel:${PERSON.phone.replace(/\s/g, "")}`,
   },
   {
-    icon: <Calendar className="h-6 w-6" />,
+    icon: <Calendar className="h-6 w-6" aria-hidden="true" />,
     title: "Discovery Session",
     description: "Book an intro discussion",
     value: "Flexible across time zones",
@@ -187,776 +175,415 @@ const contactMethods: ContactMethod[] = [
   },
 ]
 
-// Motion presets
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-}
-
-const stagger = {
-  show: { transition: { staggerChildren: 0.08 } },
-}
-
-const socialLinks: SocialLink[] = [
-  { icon: <Github className="h-5 w-5" />, href: SOCIAL.github, label: "GitHub" },
-  { icon: <Twitter className="h-5 w-5" />, href: SOCIAL.twitter, label: "Twitter" },
-  { icon: <Instagram className="h-5 w-5" />, href: SOCIAL.instagram, label: "Instagram" },
-  { icon: <Linkedin className="h-5 w-5" />, href: SOCIAL.linkedin, label: "LinkedIn" },
+const socialLinks = [
+  { icon: Github, href: SOCIAL.github, label: "GitHub" },
+  { icon: Twitter, href: SOCIAL.twitter, label: "Twitter" },
+  { icon: Instagram, href: SOCIAL.instagram, label: "Instagram" },
+  { icon: Linkedin, href: SOCIAL.linkedin, label: "LinkedIn" },
 ]
 
-const ROTATING_TITLES: string[] = [
-  "Full Stack Engineer",
-  "Technical Architect",
-  "UI and UX Designer",
-  "Mobile Software Developer",
-  "Cloud Solutions Builder",
-]
+const CURRENT_YEAR = 2026
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState<boolean>(false)
-  const [isMobile, setIsMobile] = useState<boolean>(false)
-  const [activeSection, setActiveSection] = useState<string>("home")
-  const [titleIndex, setTitleIndex] = useState<number>(0)
-  const heroRef = useRef<HTMLElement>(null)
-  const heroInView = useInView(heroRef as RefObject<Element>, { once: false })
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % ROTATING_TITLES.length)
-    }, 3200)
-    return () => clearInterval(interval)
-  }, [])
-
-  useEffect(() => {
-    const handleResize = (): void => setIsMobile(window.innerWidth < 768)
-    handleResize()
-    window.addEventListener("resize", handleResize)
-
-    const handleScroll = (): void => {
-      const sections = ["home", "about", "services", "portfolio", "contact"]
-      for (const id of sections) {
-        const element = document.getElementById(id)
-        if (element) {
-          const rect = element.getBoundingClientRect()
-          if (rect.top <= 160 && rect.bottom >= 160) {
-            setActiveSection(id)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => {
-      window.removeEventListener("resize", handleResize)
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [])
-
   return (
-    <div className="mesh-bg text-white min-h-screen">
-      {/* Mobile navigation button */}
-      {isMobile && (
-        <button
-          className="fixed top-5 right-5 z-50 w-11 h-11 glass rounded-full flex items-center justify-center border border-white/10"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      )}
+    <div className="mesh-bg min-h-screen overflow-x-hidden text-white">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      {/* Sidebar Navigation */}
-      <AnimatePresence>
-        {(menuOpen || !isMobile) && (
-          <motion.nav
-            className={cn(
-              "fixed top-0 left-0 h-full z-40 flex flex-col glass",
-              isMobile ? "w-64" : "w-72 border-r border-white/5",
-            )}
-            initial={isMobile ? { x: -300 } : { x: 0 }}
-            animate={{ x: 0 }}
-            exit={isMobile ? { x: -300 } : undefined}
-            transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            aria-label="Main navigation"
-          >
-            <div className="p-8 pb-6">
-              <Link href="/" className="block group" aria-label="Akale Godlove Home">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-teal-400 relative pulse-ring" />
-                  <span className="text-xs text-zinc-400 font-medium tracking-wider uppercase">
-                    Available Globally
-                  </span>
-                </div>
-                <h1
-                  className="text-3xl font-bold tracking-tight"
-                  style={{ fontFamily: "var(--font-space-grotesk)" }}
-                >
-                  <span className="text-white">Akale</span>
-                  <span className="text-teal-400">.</span>
-                </h1>
-                <p className="text-xs text-zinc-500 mt-1">Full Stack Engineer</p>
-              </Link>
-            </div>
+      <SiteNavigation />
 
-            <div className="flex-1 flex flex-col justify-center px-6">
-              <ul className="space-y-1.5" role="list">
-                {NAV_ITEMS.map((item, index) => {
-                  const sectionId = item.href.substring(1)
-                  const isActive = activeSection === sectionId
-                  return (
-                    <motion.li
-                      key={item.name}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.08 * index + 0.15 }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={() => isMobile && setMenuOpen(false)}
-                        className={cn(
-                          "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200",
-                          isActive
-                            ? "bg-teal-400/10 text-teal-400 border border-teal-400/20"
-                            : "text-zinc-400 hover:text-white hover:bg-white/5",
-                        )}
-                        aria-current={isActive ? "page" : undefined}
-                      >
-                        {isActive && (
-                          <motion.div
-                            layoutId="navDot"
-                            className="w-1.5 h-1.5 rounded-full bg-teal-400 flex-shrink-0"
-                          />
-                        )}
-                        {!isActive && <div className="w-1.5 h-1.5 flex-shrink-0" />}
-                        {item.name}
-                      </Link>
-                    </motion.li>
-                  )
-                })}
-              </ul>
-            </div>
-
-            <div className="p-8 pt-6 space-y-4">
-              <div className="flex gap-2.5">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg glass flex items-center justify-center text-zinc-400 hover:text-teal-400 hover:border-teal-400/30 transition-colors"
-                    aria-label={`Akale Godlove on ${link.label}`}
-                  >
-                    {link.icon}
-                  </a>
-                ))}
-              </div>
-              <p className="text-xs text-zinc-600">Global Remote Coverage</p>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-
-      {/* Main Content Viewport */}
-      <main className={cn("min-h-screen relative z-10", isMobile ? "ml-0" : "ml-72")} role="main">
-        {/* HERO SECTION */}
+      <main id="main-content" className="relative z-10 min-h-screen md:ml-72">
         <section
           id="home"
-          ref={heroRef}
-          className="min-h-screen flex flex-col justify-center px-8 md:px-16 py-20 relative overflow-hidden"
+          className="relative flex min-h-screen flex-col justify-center overflow-hidden px-5 pt-24 pb-20 sm:px-8 md:px-16 md:py-20"
           aria-labelledby="hero-heading"
         >
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-teal-400/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-1/4 left-1/4 w-64 h-64 bg-amber-400/5 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="max-w-4xl relative z-10">
-  
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2, duration: 0.6 }}
+          <div className="reveal relative z-10 max-w-4xl">
+            <p className="mb-2 text-lg font-medium text-zinc-400">Hello, the name is</p>
+            <h1
+              id="hero-heading"
+              className="mb-4 text-5xl font-bold tracking-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl"
+              style={{ lineHeight: 1.05 }}
             >
-              <p className="text-zinc-400 text-lg mb-2 font-medium">Hello, the name is </p>
-              <h1
-                id="hero-heading"
-                className="text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight mb-4"
-                style={{ fontFamily: "var(--font-space-grotesk)", lineHeight: 1.05 }}
-              >
-                <span className="text-white">Akale </span>
-                <span className="gradient-text">Godlove</span>
-              </h1>
-            </motion.div>
+              <span className="text-white">Akale </span>
+              <span className="highlight">Godlove</span>
+            </h1>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.35, duration: 0.5 }}
-              className="h-10 mb-5 overflow-hidden"
-            >
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={titleIndex}
-                  className="text-2xl md:text-3xl font-semibold text-teal-400"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.35 }}
-                >
-                  {ROTATING_TITLES[titleIndex]}
-                </motion.p>
-              </AnimatePresence>
-            </motion.div>
+            <p className="font-accent mb-5 text-2xl font-semibold text-[#60A5FA] md:text-3xl">
+              Software Engineer · Product Builder · Full-Stack Developer
+            </p>
 
-            <motion.p
-              className="text-zinc-300 text-lg max-w-2xl mb-10 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.45, duration: 0.5 }}
-            >
-              Engineering high performance web platforms, secure distributed backends, and digital products.
-              Partnering with forward thinking businesses in the United States, Canada, Europe, Africa, and Other international markets.
-            </motion.p>
+            <p className="mb-10 max-w-2xl text-lg leading-relaxed text-zinc-300 text-pretty">
+              I build useful software, experiment with ideas, and learn by shipping. My work turns
+              real problems into clear, reliable digital products.
+            </p>
 
-            {/* Performance Stats */}
-            <motion.div
-              className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10"
-              initial={{ opacity: 0, y: 20 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.55, duration: 0.5 }}
-            >
-              {STATS.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  className="glass-teal rounded-xl p-4 text-center"
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  animate={heroInView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ delay: 0.55 + index * 0.08 }}
-                  whileHover={{ scale: 1.03 }}
-                >
-                  <div
-                    className="text-2xl font-bold text-white teal-glow-text"
-                    style={{ fontFamily: "var(--font-space-grotesk)" }}
-                  >
-                    {stat.value}
-                  </div>
-                  <div className="text-xs text-zinc-400 mt-1">{stat.label}</div>
-                </motion.div>
+            <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              {STATS.map((stat) => (
+                <div key={stat.label} className="glass-teal p-4 text-center">
+                  <div className="font-accent text-3xl font-bold text-white">{stat.value}</div>
+                  <div className="mt-1 text-xs text-zinc-400">{stat.label}</div>
+                </div>
               ))}
-            </motion.div>
+            </div>
 
-            {/* Call to Actions */}
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={heroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.7, duration: 0.5 }}
-            >
-              <Link href="#contact">
-                <motion.button
-                  className="flex items-center justify-center gap-3 px-8 py-4 bg-teal-400 hover:bg-teal-300 text-black font-semibold rounded-xl transition-colors w-full sm:w-auto"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  Start a Project
-                  <ArrowRight className="h-5 w-5" />
-                </motion.button>
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Link
+                href="#contact"
+                className="inline-flex w-full items-center justify-center gap-3 bg-[#2563EB] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:w-auto"
+              >
+                Start a Project
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
-
-              <Link href="#portfolio">
-                <motion.button
-                  className="flex items-center justify-center gap-3 px-8 py-4 glass border border-white/10 hover:border-teal-400/40 font-semibold rounded-xl transition-colors w-full sm:w-auto"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  View Case Studies
-                  <ChevronRight className="h-5 w-5 text-teal-400" />
-                </motion.button>
+              <Link
+                href="#portfolio"
+                className="inline-flex w-full items-center justify-center gap-3 border border-white/10 px-8 py-4 font-semibold glass transition-colors hover:border-[#2563EB]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:w-auto"
+              >
+                View Case Studies
+                <ChevronRight className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />
               </Link>
-            </motion.div>
+            </div>
           </div>
 
-         <div className=" w-full mt-12 flex justify-center   ">
-           <motion.div
-            className="flex flex-col items-center gap-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.1 }}
-          >
-            <span className="text-xs text-zinc-600 tracking-widest uppercase">Explore</span>
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <ChevronDown className="h-4 w-4 text-teal-400" />
-            </motion.div>
-          </motion.div>
-         </div>
+          <div className="mt-12 flex w-full justify-center">
+            <div className="flex flex-col items-center gap-2">
+              <span className="text-xs uppercase tracking-widest text-zinc-400">Explore</span>
+              <ChevronDown className="explore-chevron h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+            </div>
+          </div>
         </section>
 
-        {/* ABOUT SECTION */}
-        <section id="about" className="min-h-screen flex flex-col justify-center px-8 md:px-16 py-24" aria-labelledby="about-heading">
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-80px" }}
+        <section
+          id="about"
+          className="flex min-h-screen flex-col justify-center px-5 py-24 sm:px-8 md:px-16"
+          aria-labelledby="about-heading"
+        >
+          <h2
+            id="about-heading"
+            className="reveal mb-4 text-4xl font-bold text-balance md:text-5xl"
           >
-            
+            Building useful software
+            <br />
+            <span className="highlight">for people and growing teams.</span>
+          </h2>
 
-            <motion.h2
-              id="about-heading"
-              variants={fadeUp}
-              className="text-4xl md:text-5xl font-bold mb-4"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
-              Architecting scalable software
-              <br />
-              <span className="gradient-text">for global products and teams.</span>
-            </motion.h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start mt-12">
-            <motion.div
-              className="relative"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="relative overflow-hidden rounded-2xl aspect-[4/5] w-full max-w-sm mx-auto float">
-                <div className="absolute inset-0 bg-gradient-to-br from-teal-500/20 via-transparent to-amber-500/10 z-10" />
+          <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
+            <div className="reveal relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-md">
+              <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
-                  src="/akale-godlove.png"
-                  alt="Akale Godlove - Full Stack Engineer"
+                  src="/akale-godlove.webp"
+                  alt="Akale Godlove, software engineer and product builder"
                   fill
+                  sizes="(min-width: 1024px) 28rem, (min-width: 640px) 24rem, 90vw"
                   className="object-cover"
-                  priority
                 />
               </div>
-
-    
-              <motion.div
-                className="absolute -bottom-4 -left-4 glass-teal rounded-xl p-3 flex items-center gap-2"
-                initial={{ opacity: 0, scale: 0.85 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.45 }}
-                viewport={{ once: true }}
-              >
-                <Users className="h-5 w-5 text-teal-400" />
+              <div className="absolute -right-3 -bottom-3 flex items-center gap-2 glass-teal p-3 sm:-right-4 sm:-bottom-4">
+                <Users className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-white">Production Scale</p>
-                  <p className="text-[10px] text-zinc-400">10,000+ Active Users</p>
+                  <p className="text-xs text-zinc-400">10,000+ Active Users</p>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <div className="space-y-5 text-zinc-300 leading-relaxed mb-10">
+            <div className="reveal">
+              <div className="mb-10 space-y-5 leading-relaxed text-zinc-300">
                 <p>
-                  I am a Full Stack Software Engineer focused on building interactive, scalable web applications, API platforms, and user centered digital products.
+                  I am a Full Stack Software Engineer focused on building interactive, scalable web
+                  applications, API platforms, and user centered digital products.
                 </p>
                 <p>
-                  Over the past five years, I have architected systems for clients spanning the United States, Canada, the United Kingdom, Cameroon, and international enterprises. My engineering approach balances fast delivery with maintainable architecture, sub second load speeds, and strict code quality.
+                  Over the past five years, I have architected systems for clients spanning the United
+                  States, Canada, the United Kingdom, Cameroon, and international enterprises. My
+                  engineering approach balances fast delivery with maintainable architecture, sub
+                  second load speeds, and strict code quality.
                 </p>
                 <p>
-                  Whether working as a lead frontend architect, a full stack builder, or a technical consultant, I focus on solving business challenges through clean engineering.
+                  Whether working as a lead frontend architect, a full stack builder, or a technical
+                  consultant, I focus on solving business challenges through clean engineering.
                 </p>
               </div>
 
-              {/* Education and Credentials */}
               <div className="mb-10">
-                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">
+                <h3 className="mb-4 text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Education and Certifications
                 </h3>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-3">
-                    <span className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0" />
+                    <span className="mt-2 h-2 w-2 shrink-0 bg-[#2563EB]" aria-hidden="true" />
                     <div>
-                      <span className="font-medium text-white block">BSc in Computer Science</span>
+                      <span className="block font-medium text-white">BSc in Computer Science</span>
                       <span className="text-sm text-zinc-400">University of Buea, 2023</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0" />
+                    <span className="mt-2 h-2 w-2 shrink-0 bg-[#2563EB]" aria-hidden="true" />
                     <div>
-                      <span className="font-medium text-white block">AWS Cloud Practitioner Certification</span>
+                      <span className="block font-medium text-white">
+                        AWS Cloud Practitioner Certification
+                      </span>
                       <span className="text-sm text-zinc-400">Amazon Web Services, 2024</span>
                     </div>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-2 h-2 rounded-full bg-teal-400 mt-2 flex-shrink-0" />
+                    <span className="mt-2 h-2 w-2 shrink-0 bg-[#2563EB]" aria-hidden="true" />
                     <div>
-                      <span className="font-medium text-white block">Google UX Design Professional Certificate</span>
+                      <span className="block font-medium text-white">
+                        Google UX Design Professional Certificate
+                      </span>
                       <span className="text-sm text-zinc-400">Google, 2024</span>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="mt-2 h-2 w-2 shrink-0 bg-[#2563EB]" aria-hidden="true" />
+                    <div>
+                      <span className="block font-medium text-white">
+                        Google AI Professional Certificate
+                      </span>
+                      <span className="text-sm text-zinc-400">Google via Coursera, 2026</span>
                     </div>
                   </li>
                 </ul>
               </div>
+            </div>
+          </div>
 
-              {/* Skills Grid */}
-              <div>
-                <h3 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-5">
-                  Core Technologies
-                </h3>
-                <div className="space-y-4">
-                  {skills.map((cat, index) => (
-                    <div key={index}>
-                      <p className="text-xs text-zinc-500 mb-2 uppercase tracking-wider">{cat.category}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {cat.technologies.map((tech, techIndex) => (
-                          <div
-                            key={techIndex}
-                            className="flex items-center gap-1.5 px-3 py-1.5 glass rounded-lg text-sm text-zinc-300 hover:text-teal-400 hover:border-teal-400/30 transition-colors cursor-default"
-                            title={tech.name}
-                          >
-                            <span className="w-4 h-4 flex items-center justify-center text-xs">{tech.icon}</span>
-                            <span className="text-xs font-medium">{tech.name}</span>
-                          </div>
-                        ))}
+          <div className="reveal mt-20 border-t border-white/10 pt-10">
+            <h3 className="mb-8 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Core Technologies
+            </h3>
+            <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+              {skills.map((cat) => (
+                <div key={cat.category}>
+                  <p className="mb-3 text-xs uppercase tracking-wider text-zinc-400">{cat.category}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {cat.technologies.map((tech) => (
+                      <div
+                        key={tech.name}
+                        className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-zinc-300 glass transition-colors hover:border-[#2563EB]/40 hover:text-[#60A5FA]"
+                      >
+                        <span className="flex h-4 w-4 items-center justify-center text-xs" aria-hidden="true">
+                          {tech.icon}
+                        </span>
+                        <span className="text-xs font-medium">{tech.name}</span>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* SERVICES SECTION */}
-        <section id="services" className="px-8 md:px-16 py-24" aria-labelledby="services-heading">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="mb-14"
-          >
-            <h2
-              id="services-heading"
-              className="text-4xl md:text-5xl font-bold mb-4"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
+        <section id="services" className="px-5 py-24 sm:px-8 md:px-16" aria-labelledby="services-heading">
+          <div className="reveal mb-14">
+            <h2 id="services-heading" className="mb-4 text-4xl font-bold text-balance md:text-5xl">
               Technical capabilities
               <br />
-              <span className="gradient-text">built for scale and stability.</span>
+              <span className="highlight">built for scale and stability.</span>
             </h2>
-            <p className="max-w-xl text-zinc-400 text-lg">
-              Delivering modular, scalable software architecture with measurable performance benchmarks.
+            <p className="max-w-xl text-lg text-zinc-400">
+              Delivering modular, scalable software architecture with measurable performance
+              benchmarks.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICES.map((service: Service, index: number) => (
-              <motion.article
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((service: Service) => (
+              <article
                 key={service.id}
-                className="border-gradient-card p-7 group hover:teal-glow transition-all duration-300 flex flex-col"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.06, duration: 0.5 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -4 }}
-                aria-label={`Service: ${service.title}`}
+                className="reveal border-gradient-card group flex flex-col p-7 transition-colors duration-300 hover:border-[#2563EB]/40"
               >
-                <div className="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-5 text-teal-400 group-hover:bg-teal-400 group-hover:text-black transition-all duration-300">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center bg-[#2563EB]/10 text-[#60A5FA] transition-colors duration-300 group-hover:bg-[#2563EB] group-hover:text-white">
                   {SERVICE_ICONS[service.id]}
                 </div>
-
-                <p className="text-[10px] text-amber-400 font-semibold uppercase tracking-widest mb-1">
+                <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-zinc-400">
                   {service.subtitle}
                 </p>
-                <h3 className="text-xl font-bold mb-2 text-white">{service.title}</h3>
-                <p className="text-zinc-400 text-sm mb-4 leading-relaxed">{service.description}</p>
-
-                <div className="glass-teal rounded-lg px-3 py-2 mb-5">
-                  <p className="text-xs text-teal-400 font-medium">{service.metric}</p>
+                <h3 className="mb-2 text-xl font-bold text-white">{service.title}</h3>
+                <p className="mb-4 text-sm leading-relaxed text-zinc-400">{service.description}</p>
+                <div className="mb-5 glass-teal px-3 py-2">
+                  <p className="text-xs font-medium text-[#60A5FA]">{service.metric}</p>
                 </div>
-
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {service.features.map((feature: string, fIndex: number) => (
-                    <li key={fIndex} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-2 flex-shrink-0" />
+                <ul className="mb-6 flex-1 space-y-2.5">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#2563EB]" aria-hidden="true" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-
                 <Link
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 text-sm text-teal-400 hover:text-white font-medium transition-colors group/link mt-auto"
+                  className="group/link mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                 >
                   Inquire regarding this service
-                  <ArrowRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
 
-        {/* PORTFOLIO SECTION */}
-        <section id="portfolio" className="px-8 md:px-16 py-24" aria-labelledby="portfolio-heading">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="mb-14"
-          >
-            <h2
-              id="portfolio-heading"
-              className="text-4xl md:text-5xl font-bold mb-4"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
+        <section id="portfolio" className="px-5 py-24 sm:px-8 md:px-16" aria-labelledby="portfolio-heading">
+          <div className="reveal mb-14">
+            <h2 id="portfolio-heading" className="mb-4 text-4xl font-bold text-balance md:text-5xl">
               Selected systems
               <br />
-              <span className="gradient-text">and production case studies.</span>
+              <span className="highlight">and production case studies.</span>
             </h2>
-            <p className="max-w-xl text-zinc-400 text-lg">
-              Applications actively handling users, processing transactions, and delivering business value.
+            <p className="max-w-xl text-lg text-zinc-400">
+              Applications actively handling users, processing transactions, and delivering business
+              value.
             </p>
-          </motion.div>
+          </div>
 
           <div className="space-y-16">
             {PROJECTS.map((project, index) => (
-              <motion.article
+              <article
                 key={project.slug}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05, duration: 0.5 }}
-                viewport={{ once: true, margin: "-60px" }}
-                aria-label={`Project: ${project.title}`}
+                className="reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-2"
               >
-                <div className={cn("order-1", index % 2 === 1 ? "lg:order-2" : "")}>
-                  <div className="relative overflow-hidden rounded-2xl group border border-white/5 hover:border-teal-400/20 transition-colors">
+                <div className={cn("order-1", index % 2 === 1 && "lg:order-2")}>
+                  <div className="overflow-hidden border border-white/10">
                     <Image
-                      src={project.image || "/placeholder.svg"}
-                      alt={`Case study for ${project.title}`}
+                      src={project.image}
+                      alt={`${project.title} case study screenshot`}
                       width={800}
-                      height={600}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      height={500}
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="h-auto w-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
-                      <div className="p-6 w-full flex items-center justify-between">
-                        <div>
-                          <span className="text-teal-400 text-xs font-semibold uppercase tracking-wider">
+                    <div className="border-t border-white/10 bg-[#0B1220] p-4 sm:p-5">
+                      <div className="flex w-full items-center justify-between gap-4">
+                        <div className="min-w-0">
+                          <span className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
                             {project.category}
                           </span>
-                          <p className="text-white font-bold">{project.title}</p>
+                          <p className="truncate font-bold text-white">{project.title}</p>
                         </div>
                         {project.link !== "#" && (
-                          <Link
+                          <a
                             href={project.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-10 h-10 rounded-full bg-teal-400 flex items-center justify-center text-black hover:bg-white transition-colors"
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center bg-[#2563EB] text-white transition-colors hover:bg-white hover:text-[#0B1220] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                             aria-label={`Open ${project.title} live system`}
                           >
-                            <ExternalLink className="h-4 w-4" />
-                          </Link>
+                            <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                          </a>
                         )}
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className={cn("order-2", index % 2 === 1 ? "lg:order-1" : "")}>
-                  <span className="text-teal-400 text-xs font-semibold uppercase tracking-widest">
+                <div className={cn("order-2", index % 2 === 1 && "lg:order-1")}>
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#60A5FA]">
                     {project.category}
                   </span>
-                  <h3
-                    className="text-2xl font-bold mt-2 mb-2 text-white"
-                    style={{ fontFamily: "var(--font-space-grotesk)" }}
-                  >
-                    {project.title}
-                  </h3>
-                  <p className="text-amber-400/90 text-sm font-medium italic mb-4">
-                    {project.tagline}
-                  </p>
-                  <p className="text-zinc-300 mb-5 leading-relaxed">{project.description}</p>
-
-                  <div className="glass-teal rounded-xl p-3 flex items-center gap-3 mb-6">
-                    <span className="w-2 h-2 rounded-full bg-teal-400 flex-shrink-0" />
-                    <p className="text-sm text-teal-300 font-medium">{project.impact}</p>
+                  <h3 className="mt-2 mb-2 text-2xl font-bold text-white">{project.title}</h3>
+                  <p className="mb-4 text-sm font-medium text-zinc-400 italic">{project.tagline}</p>
+                  <p className="mb-5 leading-relaxed text-zinc-300">{project.description}</p>
+                  <div className="mb-6 flex items-center gap-3 glass-teal p-3">
+                    <span className="h-2 w-2 shrink-0 bg-[#2563EB]" aria-hidden="true" />
+                    <p className="text-sm font-medium text-[#60A5FA]">{project.impact}</p>
                   </div>
-
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.technologies.map((tech, tIndex) => (
+                  <div className="mb-6 flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
                       <span
-                        key={tIndex}
-                        className="px-3 py-1 glass rounded-full text-xs text-zinc-300 border border-white/5"
+                        key={tech}
+                        className="border border-white/5 px-3 py-1 text-xs text-zinc-300 glass"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
-
                   {project.link !== "#" ? (
-                    <Link
+                    <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-teal-400 hover:bg-teal-300 text-black font-semibold rounded-xl text-sm transition-colors"
+                      className="inline-flex items-center gap-2 bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                       aria-label={`Visit ${project.title} live system`}
                     >
                       Visit Live System
-                      <ExternalLink className="h-4 w-4" />
-                    </Link>
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
                   ) : (
-                    <span className="inline-flex items-center gap-2 px-6 py-3 glass border border-white/10 text-zinc-400 font-semibold rounded-xl text-sm cursor-not-allowed">
+                    <span className="inline-flex cursor-not-allowed items-center gap-2 border border-white/10 px-6 py-3 text-sm font-semibold text-zinc-400 glass">
                       Private Enterprise Project
                     </span>
                   )}
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
 
-        {/* TESTIMONIALS SECTION */}
-        {/* <section className="px-8 md:px-16 py-24 relative overflow-hidden" aria-labelledby="testimonials-heading">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-teal-400/2 to-transparent pointer-events-none" />
-
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="mb-14"
-          >
-            <span className="section-label">Client Recommendations</span>
-            <h2
-              id="testimonials-heading"
-              className="text-4xl md:text-5xl font-bold"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
-              Collaborator feedback
-              <br />
-              <span className="gradient-text">from engineering engagements.</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((testimonial, index) => (
-              <motion.figure
-                key={testimonial.name}
-                className="border-gradient-card p-7 flex flex-col"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -4 }}
-                aria-label={`Testimonial from ${testimonial.name}`}
-              >
-                <div className="flex gap-1 mb-4" aria-label={`${testimonial.rating} out of 5 stars`}>
-                  {Array.from({ length: testimonial.rating }).map((_, rIndex) => (
-                    <Star key={rIndex} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-
-                <blockquote className="text-zinc-300 text-sm leading-relaxed mb-6 flex-1">
-                  &ldquo;{testimonial.text}&rdquo;
-                </blockquote>
-
-                <figcaption className="flex items-center gap-3 pt-4 border-t border-white/5">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center text-black font-bold text-sm flex-shrink-0">
-                    {testimonial.avatar}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white text-sm">{testimonial.name}</p>
-                    <p className="text-xs text-zinc-400">{testimonial.role}</p>
-                    <p className="text-xs text-teal-400">{testimonial.location}</p>
-                  </div>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-        </section> */}
-
-        {/* CONTACT SECTION */}
-        <section id="contact" className="px-8 md:px-16 py-24" aria-labelledby="contact-heading">
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="mb-14"
-          >
+        <section id="contact" className="px-5 py-24 sm:px-8 md:px-16" aria-labelledby="contact-heading">
+          <div className="reveal mb-14">
             <span className="section-label">Start a Conversation</span>
-            <h2
-              id="contact-heading"
-              className="text-4xl md:text-5xl font-bold mb-4"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
-            >
+            <h2 id="contact-heading" className="mb-4 text-4xl font-bold text-balance md:text-5xl">
               Have a technical project?
               <br />
-              <span className="gradient-text">Let us build something exceptional.</span>
+              <span className="highlight">Let us build something exceptional.</span>
             </h2>
-            <p className="max-w-xl text-zinc-400 text-lg">
-              Available for technical consulting, custom development contracts, and long term engineering roles.
+            <p className="max-w-xl text-lg text-zinc-400">
+              Available for technical consulting, custom development contracts, and long term
+              engineering roles.
             </p>
-          </motion.div>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
-            {contactMethods.map((method, index) => (
-              <motion.div
+          <div className="mb-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {contactMethods.map((method) => (
+              <div
                 key={method.title}
-                className="border-gradient-card p-6 group hover:teal-glow transition-all duration-300"
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -4 }}
+                className="reveal border-gradient-card group p-6 transition-colors duration-300 hover:border-[#2563EB]/40"
               >
-                <div className="w-12 h-12 rounded-xl bg-teal-400/10 flex items-center justify-center mb-5 text-teal-400 group-hover:bg-teal-400 group-hover:text-black transition-all duration-300">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center bg-[#2563EB]/10 text-[#60A5FA] transition-colors duration-300 group-hover:bg-[#2563EB] group-hover:text-white">
                   {method.icon}
                 </div>
-                <h3 className="font-bold text-white mb-1">{method.title}</h3>
-                <p className="text-xs text-zinc-500 mb-3">{method.description}</p>
-                <p className="text-sm text-zinc-300 mb-5 font-medium">{method.value}</p>
-
-                <Link
+                <h3 className="mb-1 font-bold text-white">{method.title}</h3>
+                <p className="mb-3 text-xs text-zinc-400">{method.description}</p>
+                <p className="mb-5 text-sm font-medium break-words text-zinc-300">{method.value}</p>
+                <a
                   href={method.link}
-                  className="inline-flex items-center gap-2 text-sm text-teal-400 hover:text-white font-medium transition-colors group/link"
+                  className="group/link inline-flex items-center gap-2 text-sm font-medium text-[#60A5FA] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                   aria-label={`Contact Akale via ${method.title}`}
                 >
                   {method.action}
-                  <ArrowRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                </Link>
-              </motion.div>
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover/link:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <motion.div
-              className="border-gradient-card p-8"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
-              <h3
-                className="text-2xl font-bold mb-6 text-white"
-                style={{ fontFamily: "var(--font-space-grotesk)" }}
-              >
-                Send a Direct Message
-              </h3>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="reveal border-gradient-card p-6 sm:p-8">
+              <h3 className="mb-6 text-2xl font-bold text-white">Send a Direct Message</h3>
               <form
                 className="space-y-4"
                 action="https://formsubmit.co/58a7b0adbcc36258ae72c41ffbc8e22f"
                 method="POST"
                 aria-label="Contact form"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input type="hidden" name="_next" value="https://akalegodlove.com/#contact" />
+                <input type="hidden" name="_subject" value="New inquiry from akalegodlove.com" />
+                <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-name"
-                      className="text-xs font-semibold text-zinc-400 uppercase tracking-wider"
+                      className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
                     >
                       Your Name
                     </label>
@@ -965,14 +592,15 @@ export default function Home() {
                       id="contact-name"
                       name="name_of_sender"
                       required
-                      className="w-full px-4 py-3 glass border border-white/5 rounded-xl focus:outline-none focus:border-teal-400/50 focus:ring-1 focus:ring-teal-400/30 text-white placeholder-zinc-600 transition-colors text-sm"
-                      placeholder="Jane Doe"
+                      autoComplete="name"
+                      className="w-full border border-white/5 bg-transparent px-4 py-3 text-sm text-white transition-colors placeholder-zinc-500 glass focus-visible:border-[#2563EB]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                      placeholder="Jane Doe…"
                     />
                   </div>
                   <div className="space-y-2">
                     <label
                       htmlFor="contact-email"
-                      className="text-xs font-semibold text-zinc-400 uppercase tracking-wider"
+                      className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
                     >
                       Email Address
                     </label>
@@ -981,15 +609,17 @@ export default function Home() {
                       id="contact-email"
                       name="email"
                       required
-                      className="w-full px-4 py-3 glass border border-white/5 rounded-xl focus:outline-none focus:border-teal-400/50 focus:ring-1 focus:ring-teal-400/30 text-white placeholder-zinc-600 transition-colors text-sm"
-                      placeholder="jane@company.com"
+                      autoComplete="email"
+                      spellCheck={false}
+                      className="w-full border border-white/5 bg-transparent px-4 py-3 text-sm text-white transition-colors placeholder-zinc-500 glass focus-visible:border-[#2563EB]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                      placeholder="jane@company.com…"
                     />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-subject"
-                    className="text-xs font-semibold text-zinc-400 uppercase tracking-wider"
+                    className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
                   >
                     Subject
                   </label>
@@ -997,14 +627,15 @@ export default function Home() {
                     type="text"
                     id="contact-subject"
                     name="subject"
-                    className="w-full px-4 py-3 glass border border-white/5 rounded-xl focus:outline-none focus:border-teal-400/50 focus:ring-1 focus:ring-teal-400/30 text-white placeholder-zinc-600 transition-colors text-sm"
-                    placeholder="New Platform Architecture Project"
+                    autoComplete="off"
+                    className="w-full border border-white/5 bg-transparent px-4 py-3 text-sm text-white transition-colors placeholder-zinc-500 glass focus-visible:border-[#2563EB]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                    placeholder="New platform architecture project…"
                   />
                 </div>
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-message"
-                    className="text-xs font-semibold text-zinc-400 uppercase tracking-wider"
+                    className="text-xs font-semibold uppercase tracking-wider text-zinc-400"
                   >
                     Project Scope and Requirements
                   </label>
@@ -1013,123 +644,118 @@ export default function Home() {
                     rows={5}
                     name="message"
                     required
-                    className="w-full px-4 py-3 glass border border-white/5 rounded-xl focus:outline-none focus:border-teal-400/50 focus:ring-1 focus:ring-teal-400/30 text-white placeholder-zinc-600 transition-colors text-sm resize-none"
-                    placeholder="Provide an overview of your technical requirements, estimated timeline, and team context."
+                    className="w-full resize-none border border-white/5 bg-transparent px-4 py-3 text-sm text-white transition-colors placeholder-zinc-500 glass focus-visible:border-[#2563EB]/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                    placeholder="Provide an overview of your technical requirements, estimated timeline, and team context…"
                   />
                 </div>
-                <motion.button
+                <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-3 px-8 py-4 bg-teal-400 hover:bg-teal-300 text-black font-semibold rounded-xl transition-colors"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex w-full items-center justify-center gap-3 bg-[#2563EB] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                 >
                   Send Inquiry
-                  <Send className="h-5 w-5" />
-                </motion.button>
+                  <Send className="h-5 w-5" aria-hidden="true" />
+                </button>
               </form>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="border-gradient-card p-8 flex flex-col gap-8"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-            >
+            <div className="reveal flex flex-col gap-8 border-gradient-card p-6 sm:p-8">
               <div>
-                <h3
-                  className="text-2xl font-bold mb-6 text-white"
-                  style={{ fontFamily: "var(--font-space-grotesk)" }}
-                >
-                  Location and Availability
-                </h3>
-                <div className="glass rounded-xl p-6 flex items-start gap-4 mb-5">
-                  <MapPin className="h-6 w-6 text-teal-400 flex-shrink-0 mt-1" />
+                <h3 className="mb-6 text-2xl font-bold text-white">Location and Availability</h3>
+                <div className="mb-5 flex items-start gap-4 glass p-6">
+                  <MapPin className="mt-1 h-6 w-6 shrink-0 text-[#60A5FA]" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-white text-lg">Buea, Cameroon</p>
-                    <p className="text-zinc-400 text-sm mt-1">Timezone: GMT+1</p>
-                    <p className="text-zinc-400 text-sm">
+                    <p className="text-lg font-semibold text-white">Buea, Cameroon</p>
+                    <p className="mt-1 text-sm text-zinc-400">Timezone: GMT+1</p>
+                    <p className="text-sm text-zinc-400">
                       Collaborating with teams across North America, Europe, Africa, and Asia.
                     </p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div className="glass rounded-xl p-4">
-                    <p className="text-zinc-400 text-xs mb-1">Working Schedule</p>
+                  <div className="glass p-4">
+                    <p className="mb-1 text-xs text-zinc-400">Working Schedule</p>
                     <p className="font-semibold text-white">Monday to Saturday</p>
                   </div>
-                  <div className="glass rounded-xl p-4">
-                    <p className="text-zinc-400 text-xs mb-1">Response Window</p>
+                  <div className="glass p-4">
+                    <p className="mb-1 text-xs text-zinc-400">Response Window</p>
                     <p className="font-semibold text-white">Within 24 Hours</p>
                   </div>
                 </div>
               </div>
 
               <div>
-                <h4 className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-4">
+                <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Professional Profiles
                 </h4>
                 <div className="flex gap-3">
-                  {socialLinks.map((link) => (
+                  {socialLinks.map((link) => {
+                    const Icon = link.icon
+                    return (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-11 w-11 items-center justify-center text-zinc-400 transition-colors hover:border-[#2563EB]/40 hover:text-[#60A5FA] glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                        aria-label={`Akale Godlove on ${link.label}`}
+                      >
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </a>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <div className="glass-teal p-5">
+                <p className="text-sm leading-relaxed text-zinc-300">
+                  <span className="font-semibold text-[#60A5FA]">Fastest contact:</span> For urgent
+                  technical consulting or time-sensitive projects, reach out via WhatsApp at +237 676
+                  579 370.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer className="border-t border-white/5 px-5 py-16 sm:px-8 md:px-16">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+            <div>
+              <Link
+                href="/"
+                aria-label="Akale Godlove back to top"
+                className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+              >
+                <p className="mb-1 text-3xl font-bold tracking-tight sm:text-4xl">
+                  <span className="text-white">Akale Godlove</span>
+                  <span className="text-[#60A5FA]">.</span>
+                </p>
+              </Link>
+              <p className="text-sm text-zinc-400">Software Engineer · Product Builder</p>
+              <p className="mt-1 text-xs text-zinc-400">
+                Available for global remote engineering and advisory
+              </p>
+            </div>
+
+            <div className="flex flex-col items-start gap-4 md:items-end">
+              <div className="flex gap-3">
+                {socialLinks.map((link) => {
+                  const Icon = link.icon
+                  return (
                     <a
                       key={link.label}
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-xl glass flex items-center justify-center text-zinc-400 hover:text-teal-400 hover:border-teal-400/30 transition-colors"
+                      className="inline-flex h-11 w-11 items-center justify-center text-zinc-400 transition-colors hover:text-[#60A5FA] glass focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                       aria-label={`Akale Godlove on ${link.label}`}
                     >
-                      {link.icon}
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </a>
-                  ))}
-                </div>
+                  )
+                })}
               </div>
-
-              <div className="glass-teal rounded-xl p-5">
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  <span className="text-teal-400 font-semibold">Fastest contact:</span> For urgent technical consulting or time-sensitive projects, reach out via WhatsApp at +237 676 579 370.
-                </p>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* FOOTER */}
-        <footer className="px-8 md:px-16 py-16 border-t border-white/5" role="contentinfo">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div>
-              <Link href="/" aria-label="Akale Godlove back to top">
-                <h2
-                  className="text-4xl font-bold tracking-tight mb-1"
-                  style={{ fontFamily: "var(--font-space-grotesk)" }}
-                >
-                  <span className="text-white">Akale Godlove</span>
-                  <span className="text-teal-400">.</span>
-                </h2>
-              </Link>
-              <p className="text-zinc-400 text-sm">Senior Full-Stack Software Engineer</p>
-              <p className="text-zinc-600 text-xs mt-1">
-                Available for global remote engineering and advisory
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start md:items-end gap-4">
-              <div className="flex gap-3">
-                {socialLinks.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-lg glass flex items-center justify-center text-zinc-400 hover:text-teal-400 transition-colors"
-                    aria-label={`Akale Godlove on ${link.label}`}
-                  >
-                    {link.icon}
-                  </a>
-                ))}
-              </div>
-              <p className="text-xs text-zinc-600">
-                &copy; {new Date().getFullYear()} Akale Godlove. All rights reserved.
+              <p className="text-xs text-zinc-400">
+                &copy; {CURRENT_YEAR} Akale Godlove. All rights reserved.
               </p>
             </div>
           </div>

@@ -1,0 +1,15 @@
+/* TEAM */
+
+Name: Akale Godlove
+Role: Software Engineer / Product Builder
+Location: Buea, Cameroon
+Site: https://akalegodlove.com
+Contact: akalegodlove@gmail.com
+GitHub: https://github.com/godlove1
+LinkedIn: https://linkedin.com/in/akalegodlove
+
+/* SITE */
+
+Language: English
+Standards: HTML, JSON-LD, llms.txt
+Last update: 2026-09-14
