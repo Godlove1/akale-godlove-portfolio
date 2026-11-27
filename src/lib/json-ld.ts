@@ -26,7 +26,11 @@ export function getJsonLdGraph(): Record<string, unknown> {
     genre: project.category,
     description: `${project.tagline}. ${project.description} Result: ${project.impact}`,
     image: `${SITE_URL}${project.image}`,
-    url: project.link !== "#" ? project.link : `${SITE_URL}/#portfolio`,
+    url: project.caseStudy
+      ? `${SITE_URL}/work/${project.slug}`
+      : project.link !== "#"
+        ? project.link
+        : `${SITE_URL}/#portfolio`,
     creator: { "@id": personId },
     author: { "@id": personId },
     keywords: project.technologies.join(", "),

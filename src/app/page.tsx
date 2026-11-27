@@ -182,6 +182,9 @@ const socialLinks = [
   { icon: Linkedin, href: SOCIAL.linkedin, label: "LinkedIn" },
 ]
 
+const CASE_STUDY_PROJECTS = PROJECTS.filter((project) => project.caseStudy)
+const CLIENT_PROJECTS = PROJECTS.filter((project) => !project.caseStudy)
+
 const CURRENT_YEAR = 2026
 
 export default function Home() {
@@ -221,7 +224,7 @@ export default function Home() {
 
             <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
               {STATS.map((stat) => (
-                <div key={stat.label} className="glass-teal p-4 text-center">
+                <div key={stat.label} className="nb-card-sm p-4 text-center">
                   <div className="font-accent text-3xl font-bold text-white">{stat.value}</div>
                   <div className="mt-1 text-xs text-zinc-400">{stat.label}</div>
                 </div>
@@ -231,14 +234,14 @@ export default function Home() {
             <div className="flex flex-col gap-4 sm:flex-row">
               <Link
                 href="#contact"
-                className="inline-flex w-full items-center justify-center gap-3 bg-[#2563EB] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:w-auto"
+                className="nb-btn inline-flex w-full items-center justify-center gap-3 bg-[#2563EB] px-8 py-4 font-semibold text-white hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:w-auto"
               >
                 Start a Project
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
               <Link
                 href="#portfolio"
-                className="inline-flex w-full items-center justify-center gap-3 border border-white/10 px-8 py-4 font-semibold glass transition-colors hover:border-[#2563EB]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:w-auto"
+                className="nb-btn-outline nb-btn inline-flex w-full items-center justify-center gap-3 bg-[#111827] px-8 py-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA] sm:w-auto"
               >
                 View Case Studies
                 <ChevronRight className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />
@@ -270,7 +273,7 @@ export default function Home() {
 
           <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="reveal relative mx-auto w-full max-w-sm lg:mx-0 lg:max-w-md">
-              <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div className="nb-card nb-card-lg relative aspect-[4/5] w-full overflow-hidden">
                 <Image
                   src="/akale-godlove.webp"
                   alt="Akale Godlove, software engineer and product builder"
@@ -279,7 +282,7 @@ export default function Home() {
                   className="object-cover"
                 />
               </div>
-              <div className="absolute -right-3 -bottom-3 flex items-center gap-2 glass-teal p-3 sm:-right-4 sm:-bottom-4">
+              <div className="nb-card absolute -right-3 -bottom-3 flex items-center gap-2 p-3 sm:-right-4 sm:-bottom-4">
                 <Users className="h-5 w-5 text-[#60A5FA]" aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-white">Production Scale</p>
@@ -377,7 +380,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="services" className="px-5 py-24 sm:px-8 md:px-16" aria-labelledby="services-heading">
+        <section id="services" className="nb-band px-5 py-24 sm:px-8 md:px-16" aria-labelledby="services-heading">
           <div className="reveal mb-14">
             <h2 id="services-heading" className="mb-4 text-4xl font-bold text-balance md:text-5xl">
               Technical capabilities
@@ -394,13 +397,13 @@ export default function Home() {
             {SERVICES.map((service: Service) => (
               <article
                 key={service.id}
-                className="reveal border-gradient-card group flex flex-col p-7 transition-colors duration-300 hover:border-[#2563EB]/40"
+                className="reveal nb-card nb-lift group flex flex-col p-7"
               >
                 <div className="mb-5 flex h-12 w-12 items-center justify-center bg-[#2563EB]/10 text-[#60A5FA] transition-colors duration-300 group-hover:bg-[#2563EB] group-hover:text-white">
                   {SERVICE_ICONS[service.id]}
                 </div>
-                <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-zinc-400">
-                  {service.subtitle}
+                <p className="mb-3">
+                  <span className="nb-tag">{service.subtitle}</span>
                 </p>
                 <h3 className="mb-2 text-xl font-bold text-white">{service.title}</h3>
                 <p className="mb-4 text-sm leading-relaxed text-zinc-400">{service.description}</p>
@@ -444,13 +447,13 @@ export default function Home() {
           </div>
 
           <div className="space-y-16">
-            {PROJECTS.map((project, index) => (
+            {CASE_STUDY_PROJECTS.map((project, index) => (
               <article
                 key={project.slug}
                 className="reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-2"
               >
                 <div className={cn("order-1", index % 2 === 1 && "lg:order-2")}>
-                  <div className="overflow-hidden border border-white/10">
+                  <div className="nb-card nb-card-lg overflow-hidden">
                     <Image
                       src={project.image}
                       alt={`${project.title} case study screenshot`}
@@ -504,25 +507,87 @@ export default function Home() {
                       </span>
                     ))}
                   </div>
-                  {project.link !== "#" ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
-                      aria-label={`Visit ${project.title} live system`}
+                  <div className="flex flex-wrap gap-4">
+                    <Link
+                      href={`/work/${project.slug}`}
+                      className="nb-btn inline-flex items-center gap-2 bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                     >
-                      Visit Live System
-                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="inline-flex cursor-not-allowed items-center gap-2 border border-white/10 px-6 py-3 text-sm font-semibold text-zinc-400 glass">
-                      Private Enterprise Project
-                    </span>
-                  )}
+                      Read the case study
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    {project.link !== "#" && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nb-btn nb-btn-outline inline-flex items-center gap-2 bg-[#111827] px-6 py-3 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                        aria-label={`Visit ${project.title} live`}
+                      >
+                        See it live
+                        <ExternalLink className="h-4 w-4 text-[#60A5FA]" aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="reveal mt-24 border-t border-white/10 pt-12">
+            <h3 className="mb-2 text-2xl font-bold text-white">More client work</h3>
+            <p className="mb-10 max-w-xl text-zinc-400">
+              Platforms and websites built for businesses, institutions and leaders.
+            </p>
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {CLIENT_PROJECTS.map((project) => {
+                const isLive = project.link !== "#"
+                const body = (
+                  <>
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} screenshot`}
+                      width={800}
+                      height={500}
+                      sizes="(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 100vw"
+                      className="aspect-[16/10] h-auto w-full border-b border-[#3b4a63] object-cover"
+                    />
+                    <div className="flex flex-1 flex-col p-5">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#60A5FA]">
+                        {project.category}
+                      </span>
+                      <span className="mt-1 font-bold text-white">{project.title}</span>
+                      <span className="mt-2 mb-4 text-sm leading-relaxed text-zinc-400">{project.tagline}</span>
+                      <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA]">
+                        {isLive ? (
+                          <>
+                            Visit site
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </>
+                        ) : (
+                          <span className="text-zinc-400">Private client project</span>
+                        )}
+                      </span>
+                    </div>
+                  </>
+                )
+                return (
+                  <li key={project.slug} className="flex">
+                    {isLive ? (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nb-card nb-lift flex w-full flex-col overflow-hidden"
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <div className="nb-card flex w-full flex-col overflow-hidden">{body}</div>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
           </div>
         </section>
 
@@ -544,7 +609,7 @@ export default function Home() {
             {contactMethods.map((method) => (
               <div
                 key={method.title}
-                className="reveal border-gradient-card group p-6 transition-colors duration-300 hover:border-[#2563EB]/40"
+                className="reveal nb-card nb-lift group p-6"
               >
                 <div className="mb-5 flex h-12 w-12 items-center justify-center bg-[#2563EB]/10 text-[#60A5FA] transition-colors duration-300 group-hover:bg-[#2563EB] group-hover:text-white">
                   {method.icon}
@@ -568,7 +633,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="reveal border-gradient-card p-6 sm:p-8">
+            <div className="reveal nb-card nb-card-lg p-6 sm:p-8">
               <h3 className="mb-6 text-2xl font-bold text-white">Send a Direct Message</h3>
               <form
                 className="space-y-4"
@@ -650,7 +715,7 @@ export default function Home() {
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-3 bg-[#2563EB] px-8 py-4 font-semibold text-white transition-colors hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                  className="nb-btn inline-flex w-full items-center justify-center gap-3 bg-[#2563EB] px-8 py-4 font-semibold text-white hover:bg-[#3B82F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
                 >
                   Send Inquiry
                   <Send className="h-5 w-5" aria-hidden="true" />
@@ -658,7 +723,7 @@ export default function Home() {
               </form>
             </div>
 
-            <div className="reveal flex flex-col gap-8 border-gradient-card p-6 sm:p-8">
+            <div className="reveal nb-card nb-card-lg flex flex-col gap-8 p-6 sm:p-8">
               <div>
                 <h3 className="mb-6 text-2xl font-bold text-white">Location and Availability</h3>
                 <div className="mb-5 flex items-start gap-4 glass p-6">

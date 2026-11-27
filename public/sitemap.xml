@@ -4,7 +4,7 @@
 
   <url>
     <loc>https://akalegodlove.com/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -15,6 +15,18 @@
     <image:image>
       <image:loc>https://akalegodlove.com/og/og-image.jpg</image:loc>
       <image:title>Akale Godlove social preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/quorra.webp</image:loc>
+      <image:title>Quorra by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/labora.webp</image:loc>
+      <image:title>Labora by Akale Godlove</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://akalegodlove.com/projects/biolink.webp</image:loc>
+      <image:title>BioLink by Akale Godlove</image:title>
     </image:image>
     <image:image>
       <image:loc>https://akalegodlove.com/projects/pata.webp</image:loc>
@@ -50,6 +62,36 @@
     </image:image>
   </url>
 
+  <url>
+    <loc>https://akalegodlove.com/work/quorra</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://akalegodlove.com/work/labora</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://akalegodlove.com/work/biolink</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://akalegodlove.com/work/ask-pata</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://akalegodlove.com/work/env-share</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://akalegodlove.com/llms.txt</loc>
     <lastmod>2026-09-14</lastmod>

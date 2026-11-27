@@ -47,6 +47,21 @@ export interface Project {
   image: string
   link: string
   featured: boolean
+  /** Pitch-style case study. Product story only: no implementation details. */
+  caseStudy?: CaseStudy
+}
+
+export interface CaseStudy {
+  status: string
+  headline: string
+  audience: string
+  problem: string
+  insight: string
+  solution: string
+  highlights: { title: string; body: string }[]
+  outcomes: { value: string; label: string }[]
+  role: string
+  closing: string
 }
 
 export interface Service {
@@ -259,31 +274,274 @@ export const FAQ: FaqItem[] = [
 
 // Featured Projects
 export const PROJECTS: Project[] = [
-   {
+  {
+    title: "Quorra",
+    slug: "quorra",
+    category: "Fintech · Investing",
+    tagline: "Own a piece of the world's best companies, starting from 1,000 francs",
+    description:
+      "Quorra lets anyone in Cameroon invest in leading U.S. companies and stocks on Africa's top exchanges from their phone, funded with MTN MoMo or Orange Money and tracked entirely in francs.",
+    impact: "Live in Cameroon: fractional shares from 1,000 XAF, funded with Mobile Money",
+    technologies: ["Next.js", "TypeScript", "Mobile Money", "Fintech"],
+    image: "/projects/quorra.webp",
+    link: "https://investquorra.com",
+    featured: true,
+    caseStudy: {
+      status: "Live",
+      headline: "Own a piece of the world's best companies, starting from 1,000 francs.",
+      audience:
+        "Everyday earners, students and young professionals in Cameroon who want their savings to grow beyond a bank account.",
+      problem:
+        "For most Cameroonians, owning shares in Apple or in a leading African company has meant foreign bank accounts, dollar cards and minimum balances far out of reach. Savings sit idle or lose value, and global markets feel like a club with a closed door.",
+      insight:
+        "People already move money every day with Mobile Money. If investing felt as familiar as topping up airtime, and started at the price of a meal, that door would open.",
+      solution:
+        "Quorra puts global and African stock markets inside the phone people already use. Investors top up with MTN MoMo or Orange Money, buy a slice of the companies they believe in, and follow everything in francs, with every fee shown upfront before they pay.",
+      highlights: [
+        {
+          title: "Start small",
+          body: "Fractional shares from 1,000 XAF. The entry ticket is the price of lunch, not a month's salary.",
+        },
+        {
+          title: "Pay the way you already pay",
+          body: "Top up and cash out with Mobile Money. No foreign card or bank account required.",
+        },
+        {
+          title: "Two worlds, one portfolio",
+          body: "Global giants and companies from Africa's leading exchanges side by side, all shown in francs.",
+        },
+        {
+          title: "Built for trust",
+          body: "Identity checks, extra sign-in protection and clear fees before every payment.",
+        },
+        {
+          title: "Practise first",
+          body: "A demo mode with practice money so first-time investors can build confidence before using real funds.",
+        },
+      ],
+      outcomes: [
+        { value: "1,000 XAF", label: "Minimum investment" },
+        { value: "10", label: "Stock markets in one app" },
+        { value: "2", label: "Mobile Money networks" },
+        { value: "Live", label: "Investing from Cameroon" },
+      ],
+      role: "Product strategy, design and full-stack engineering, from the first idea to a live launch.",
+      closing:
+        "Quorra turns a phone and a Mobile Money wallet into a front door to the world's markets.",
+    },
+  },
+  {
+    title: "Labora",
+    slug: "labora",
+    category: "EdTech · Science Education",
+    tagline: "A digital science laboratory for every secondary school student",
+    description:
+      "Labora brings GCE physics and chemistry practicals to any phone, with real measurements, examiner-style marking and a full picture of progress for teachers and principals.",
+    impact: "Ninety GCE practicals across physics and chemistry, on any phone",
+    technologies: ["Next.js", "TypeScript", "Progressive Web App", "EdTech"],
+    image: "/projects/labora.webp",
+    link: "#",
+    featured: true,
+    caseStudy: {
+      status: "Ready for schools",
+      headline: "Every student deserves a laboratory.",
+      audience:
+        "Secondary schools in Cameroon preparing students for GCE O Level and A Level physics and chemistry, and the teachers and principals who run them.",
+      problem:
+        "Thousands of GCE students sit their practical exams having barely touched real apparatus. Many schools lack equipment, consumables or lab time, so students memorise procedures instead of doing them, and walk into the exam hall unprepared.",
+      insight:
+        "Nearly every student can reach a phone. If the lab lived there, with real readings and real marking, practice would no longer depend on what a school can afford.",
+      solution:
+        "Labora is a digital laboratory built around the GCE syllabus. Students run realistic practicals, take their own readings and get feedback the way an examiner would give it. Teachers set assessments and see exactly where each student struggles, and principals get a clear view of the whole school.",
+      highlights: [
+        {
+          title: "Ninety practicals",
+          body: "From measuring instruments to optics, circuits, densities and gas tests, mapped to the GCE syllabus.",
+        },
+        {
+          title: "Measure, don't memorise",
+          body: "Every attempt has its own values, so students have to measure and reason. Copying a friend's answer doesn't work.",
+        },
+        {
+          title: "Marked like the exam",
+          body: "Feedback follows the kind of marking scheme examiners use, so practice builds real exam confidence.",
+        },
+        {
+          title: "Built for the whole school",
+          body: "Dedicated spaces for students, teachers, principals and administrators in one platform.",
+        },
+        {
+          title: "Works where students are",
+          body: "Runs on any phone and keeps working when the connection drops.",
+        },
+      ],
+      outcomes: [
+        { value: "90", label: "GCE practicals" },
+        { value: "2", label: "Sciences: physics and chemistry" },
+        { value: "O & A", label: "Level coverage" },
+        { value: "Any", label: "Phone, any school" },
+      ],
+      role: "Product vision, curriculum mapping, design and full-stack engineering.",
+      closing: "Labora gives every student a lab bench, whatever their school can afford.",
+    },
+  },
+  {
+    title: "BioLink",
+    slug: "biolink",
+    category: "AgriTech · AI",
+    tagline: "A plant doctor in every farmer's pocket",
+    description:
+      "Farmers snap a photo of a sick plant and BioLink tells them what is wrong, how to fix it cheaply and where to buy what they need, in English, French or Pidgin.",
+    impact: "Photo-to-plan crop care in three languages, built for budget phones and weak network",
+    technologies: ["React Native", "Next.js", "AI", "AgriTech"],
+    image: "/projects/biolink.webp",
+    link: "#",
+    featured: true,
+    caseStudy: {
+      status: "In development",
+      headline: "Snap a photo. Get a plan. Save the harvest.",
+      audience:
+        "Smallholder farmers across Cameroon, and the local shops that sell them seeds, tools and treatments.",
+      problem:
+        "When a cocoa pod blackens or cassava leaves curl, most smallholder farmers have no agronomist to call. They guess, buy the wrong chemical, or lose the season. The advice that does exist is often in the wrong language, too expensive, or needs a strong connection.",
+      insight:
+        "Farmers already carry a camera. Pair it with clear advice in their own language, and a sick plant becomes a five-minute fix instead of a lost harvest.",
+      solution:
+        "A farmer takes a photo of a sick plant. BioLink says what is wrong, how sure it is and what to do today, starting with cheap natural remedies, then where to buy the right product nearby. It speaks English, French and Pidgin, reads every answer aloud, and works on budget Android phones with weak network.",
+      highlights: [
+        {
+          title: "Snap, diagnose, act",
+          body: "One photo turns into a clear diagnosis and a simple step-by-step plan.",
+        },
+        {
+          title: "Speaks like the farmer",
+          body: "English, French and Pidgin, with every answer read aloud.",
+        },
+        {
+          title: "Cheapest fix first",
+          body: "Natural remedies before chemicals, plus nearby sellers for anything the farm needs.",
+        },
+        {
+          title: "A full farm companion",
+          body: "Weather-based farm advice, disease alerts nearby, field measuring by walking the boundary, and a notebook for work, harvests and sales.",
+        },
+        {
+          title: "Made for real conditions",
+          body: "Runs on low-cost Android phones and poor connections.",
+        },
+      ],
+      outcomes: [
+        { value: "1 photo", label: "To a treatment plan" },
+        { value: "3", label: "Languages, read aloud" },
+        { value: "7-day", label: "Weather-based farm advice" },
+        { value: "Budget", label: "Android phones supported" },
+      ],
+      role: "Product design, mobile and web engineering, and the AI-assisted diagnosis experience.",
+      closing: "BioLink puts expert crop care in every farmer's pocket, in the language they speak.",
+    },
+  },
+  {
     title: "Pata",
     slug: "ask-pata",
-    category: "AI & WhatsApp Discovery Platform",
-    tagline: "Conversational, WhatsApp-first local business and service discovery engine",
+    category: "AI · Local Discovery",
+    tagline: "Find anyone you need in your city, just by sending a WhatsApp message",
     description:
-      "A conversational WhatsApp-first discovery platform connecting consumers with real local businesses, skilled trades, repairs, and products across African cities without requiring app downloads.",
-    impact: "Empowering friction-free business discovery via WhatsApp chat and web directories",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "WhatsApp Cloud API", "REST APIs"],
+      "A helper on WhatsApp that connects people with real local businesses, skilled trades, repairs and products across African cities, with no app to download.",
+    impact: "Local discovery on the app people already use every day",
+    technologies: ["Next.js", "TypeScript", "AI", "WhatsApp"],
     image: "/projects/pata.webp",
     link: "https://askpata.vercel.app/",
     featured: true,
+    caseStudy: {
+      status: "Live",
+      headline: "Find anyone you need in your city, just by sending a WhatsApp message.",
+      audience:
+        "People in African cities looking for trusted local services, and the small businesses and tradespeople who want to be found.",
+      problem:
+        "Finding a reliable plumber, phone repairer or tailor still runs on word of mouth. Directories are outdated, new apps go unused, and good small businesses stay invisible beyond their own street.",
+      insight:
+        "Everyone is already on WhatsApp. Search should meet people there, in their own words, with nothing new to install.",
+      solution:
+        "Pata is a helper on WhatsApp. People describe what they need the way they would ask a friend, and Pata replies with real businesses, trades and products nearby. Businesses reach customers who are ready to buy, and a web directory extends their reach further.",
+      highlights: [
+        {
+          title: "No app to download",
+          body: "Works inside WhatsApp, the app people already open dozens of times a day.",
+        },
+        {
+          title: "Ask like you talk",
+          body: "Plain-language requests, not search filters and categories.",
+        },
+        {
+          title: "Real local businesses",
+          body: "Answers point to actual shops, artisans and service providers nearby.",
+        },
+        {
+          title: "Visibility for small businesses",
+          body: "Small businesses get discovered by customers who are ready to buy, without a marketing budget.",
+        },
+      ],
+      outcomes: [
+        { value: "0", label: "Apps to install" },
+        { value: "24/7", label: "Answers on WhatsApp" },
+        { value: "Web + Chat", label: "Two ways to discover" },
+      ],
+      role: "Product concept, conversation design and full-stack engineering.",
+      closing: "Pata makes finding the right local help as easy as texting a friend.",
+    },
   },
   {
     title: "EnvShare",
     slug: "env-share",
-    category: "DevOps & Security Platform",
-    tagline: "Encrypted secrets and environment variable management for engineering teams",
+    category: "Developer Tools · Security",
+    tagline: "One safe home for the secrets your team shares",
     description:
-      "An open-source secrets management system offering role-based access control, comprehensive audit logs, and a dedicated CLI to keep production credentials and .env values secure and out of chat or git.",
-    impact: "Zero-knowledge credential sharing with seamless CLI process injection and automated audit trails",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase DB", "Node.js CLI", "Cryptography"],
+      "A free, open-source workspace that keeps passwords, API keys and configuration out of chat and git, with role-based access and a full audit trail.",
+    impact: "Team secrets encrypted, access-controlled and fully audited",
+    technologies: ["Next.js", "TypeScript", "Security", "Open Source"],
     image: "/projects/envshare.webp",
     link: "https://env-sharer.vercel.app/",
     featured: true,
+    caseStudy: {
+      status: "Open source",
+      headline: "One safe home for the secrets your team shares.",
+      audience:
+        "Startups and engineering teams that share credentials across developers, projects and environments.",
+      problem:
+        "Teams pass passwords, API keys and config files around in chat, email and spreadsheets. One leaked message or one key committed by mistake can expose an entire product, and nobody can say who saw what.",
+      insight: "Developers only use the secure path when it is also the easy one.",
+      solution:
+        "EnvShare gives every team one encrypted home for shared secrets, organised by project and environment. Each teammate sees exactly what their role allows, every view and change is recorded, and existing config files move in within seconds.",
+      highlights: [
+        {
+          title: "Out of chat, out of git",
+          body: "Secrets live in one encrypted place instead of scattered across messages and repositories.",
+        },
+        {
+          title: "The right access for each person",
+          body: "Named roles decide who can view, edit or manage each project.",
+        },
+        {
+          title: "A full audit trail",
+          body: "Know who viewed or changed a secret, and when.",
+        },
+        {
+          title: "Fits how teams already work",
+          body: "Import and export whole config files, and reach secrets from the dashboard or the command line.",
+        },
+        {
+          title: "Free and open source",
+          body: "Anyone can use it, inspect it and trust it.",
+        },
+      ],
+      outcomes: [
+        { value: "100%", label: "Encrypted at rest" },
+        { value: "Full", label: "Audit trail" },
+        { value: "Free", label: "And open source" },
+      ],
+      role: "Product design, security model and full-stack engineering.",
+      closing: "EnvShare makes the secure way to share secrets the easiest way too.",
+    },
   },
   {
     title: "Izhub UK",

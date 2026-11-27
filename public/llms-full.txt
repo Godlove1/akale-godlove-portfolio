@@ -29,35 +29,42 @@ He is available for engineering contracts, product consulting, and remote full-t
 
 ## Products and case studies
 
-1. Pata — https://askpata.vercel.app/
-   WhatsApp-first discovery platform that connects people with local businesses and trades across African cities without an app download.
-   Stack: Next.js, TypeScript, Tailwind CSS, WhatsApp Cloud API
+1. Quorra — https://investquorra.com (case study: https://akalegodlove.com/work/quorra)
+   Lets people in Cameroon invest in U.S. and African stocks from their phone with Mobile Money, from 1,000 XAF.
 
-2. EnvShare — https://env-sharer.vercel.app/
-   Encrypted secrets and environment-variable sharing for engineering teams, with audit logs and a CLI.
-   Stack: Next.js, TypeScript, Supabase, Node.js CLI
+2. Labora (case study: https://akalegodlove.com/work/labora)
+   Digital science laboratory with ninety GCE physics and chemistry practicals on any phone, with examiner-style marking.
 
-3. Izhub UK — https://izhub.uk/
+3. BioLink (case study: https://akalegodlove.com/work/biolink)
+   Plant doctor app for farmers in Cameroon: photo diagnosis and treatment plans in English, French and Pidgin.
+
+4. Pata — https://askpata.vercel.app/ (case study: https://akalegodlove.com/work/ask-pata)
+   WhatsApp helper that connects people with local businesses and trades across African cities, with no app download.
+
+5. EnvShare — https://env-sharer.vercel.app/ (case study: https://akalegodlove.com/work/env-share)
+   Free, open-source home for team secrets, with role-based access and a full audit trail.
+
+6. Izhub UK — https://izhub.uk/
    Booking and schedule platform for UK service businesses.
    Stack: Next.js, Firebase, Tailwind CSS, Google Cloud
 
-4. iConz — https://iconzapp.com/
+7. iConz — https://iconzapp.com/
    Peer-to-peer commerce platform with product listings and merchant messaging.
    Stack: React, Node.js, Firebase, Cloud Functions
 
-5. Samba Otavise — https://sambaotavise.com/
+8. Samba Otavise — https://sambaotavise.com/
    Leadership and publication site for Dr. Samba Otavise.
    Stack: Next.js, Firebase, TypeScript
 
-6. CAMYPNET — https://camypnet.org/
+9. CAMYPNET — https://camypnet.org/
    Community and resource portal for physicians.
    Stack: Next.js, Firebase, Vercel
 
-7. Crown Home Holdings
+10. Crown Home Holdings
    Private property and document portal with multi-currency payments via Flutterwave.
    Stack: Next.js, Node.js, Firebase, Flutterwave
 
-8. SolaviseTech — https://solavisetech.com/
+11. SolaviseTech — https://solavisetech.com/
    Training portal for software engineering and cloud courses.
    Stack: Next.js, Firebase, TypeScript
 

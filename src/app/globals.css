@@ -175,6 +175,103 @@
   border: 1px solid #263244;
 }
 
+/* Minimal neo-brutalist layer: hard 1px ink borders + solid offset "slab" shadows
+   that lift on hover and press on click. Tuned for the dark cobalt palette. */
+:root {
+  --nb-ink: #3b4a63;
+  --nb-slab: #2563eb;
+  --nb-slab-deep: #1e3a8a;
+  --nb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nb-card {
+  background: #111827;
+  border: 1px solid var(--nb-ink);
+  box-shadow: 0 6px 0 var(--nb-slab);
+  transition:
+    transform 180ms var(--nb-ease),
+    box-shadow 180ms var(--nb-ease),
+    border-color 180ms var(--nb-ease);
+}
+
+.nb-card-lg {
+  box-shadow: 0 8px 0 var(--nb-slab);
+}
+
+.nb-card-sm {
+  background: #111827;
+  border: 1px solid var(--nb-ink);
+  box-shadow: 0 4px 0 var(--nb-ink);
+}
+
+@media (hover: hover) {
+  .nb-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--nb-slab);
+    border-color: #60a5fa;
+  }
+}
+
+.nb-lift:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 var(--nb-slab);
+}
+
+.nb-btn {
+  border: 1px solid #f8fafc1f;
+  box-shadow: 0 4px 0 var(--nb-slab-deep);
+  transition:
+    transform 140ms var(--nb-ease),
+    box-shadow 140ms var(--nb-ease),
+    background-color 140ms var(--nb-ease),
+    border-color 140ms var(--nb-ease);
+}
+
+.nb-btn-outline {
+  border: 1px solid var(--nb-ink);
+  box-shadow: 0 4px 0 var(--nb-slab);
+}
+
+@media (hover: hover) {
+  .nb-btn:hover {
+    transform: translateY(1px);
+    box-shadow: 0 3px 0 var(--nb-slab-deep);
+  }
+
+  .nb-btn-outline:hover {
+    box-shadow: 0 3px 0 var(--nb-slab);
+    border-color: #60a5fa;
+  }
+}
+
+.nb-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--nb-slab-deep);
+}
+
+.nb-btn-outline:active {
+  box-shadow: 0 0 0 var(--nb-slab);
+}
+
+.nb-band {
+  background: #0e1729;
+  border-top: 1px solid var(--nb-slab);
+  border-bottom: 1px solid var(--nb-slab);
+}
+
+.nb-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--nb-slab);
+  background: #172554;
+  color: #bfdbfe;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .section-label {
   display: inline-flex;
   align-items: center;
